@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="Queenie AI burgundy robot mascot">
+ <defs>
+  <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9b5268"/><stop offset="1" stop-color="#4b1f30"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6e4bd"/><stop offset="1" stop-color="#c8a875"/></linearGradient>
+  <linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffdf8"/><stop offset="1" stop-color="#f1e5d9"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="9" stdDeviation="8" flood-color="#4b1f30" flood-opacity=".24"/></filter>
+ </defs>
+ <ellipse cx="110" cy="198" rx="57" ry="10" fill="#4b1f30" opacity=".12"/>
+ <g filter="url(#shadow)">
+  <path d="M110 22v18" stroke="#702f43" stroke-width="8" stroke-linecap="round"/><circle cx="110" cy="17" r="10" fill="url(#gold)" stroke="#702f43" stroke-width="4"/>
+  <rect x="48" y="48" width="124" height="111" rx="37" fill="url(#body)" stroke="#4b1f30" stroke-width="4"/>
+  <rect x="61" y="62" width="98" height="79" rx="27" fill="url(#face)" stroke="url(#gold)" stroke-width="4"/>
+  <path d="M84 91q7-9 15 0" fill="none" stroke="#702f43" stroke-width="4" stroke-linecap="round"/><path d="M121 91q7-9 15 0" fill="none" stroke="#702f43" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="92" cy="104" rx="6" ry="9" fill="#702f43"/><ellipse cx="129" cy="104" rx="6" ry="9" fill="#702f43"/>
+  <path d="M96 119q14 13 28 0" fill="none" stroke="#b56d78" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="76" cy="118" r="5" fill="#e9a6a5" opacity=".65"/><circle cx="145" cy="118" r="5" fill="#e9a6a5" opacity=".65"/>
+  <rect x="88" y="151" width="44" height="31" rx="13" fill="url(#body)" stroke="#4b1f30" stroke-width="3"/>
+  <rect x="98" y="160" width="24" height="10" rx="5" fill="url(#gold)"/>
+  <path d="M50 102H35q-8 0-8 9v14" fill="none" stroke="#702f43" stroke-width="9" stroke-linecap="round"/><circle cx="27" cy="130" r="10" fill="url(#gold)" stroke="#702f43" stroke-width="3"/>
+  <path d="M170 102h15q8 0 8 9v14" fill="none" stroke="#702f43" stroke-width="9" stroke-linecap="round"/><circle cx="193" cy="130" r="10" fill="url(#gold)" stroke="#702f43" stroke-width="3"/>
+  <path d="M83 179v9q0 8-8 8H64" fill="none" stroke="#702f43" stroke-width="10" stroke-linecap="round"/><path d="M137 179v9q0 8 8 8h11" fill="none" stroke="#702f43" stroke-width="10" stroke-linecap="round"/>
+  <path d="M70 58q-9 7-10 18" fill="none" stroke="#f4dcae" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+ </g>
+</svg>
