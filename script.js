@@ -1065,7 +1065,70 @@
     ]
   }
 ];
+  const doctorSearch = document.getElementById("doctorSearch");
+const doctorSearchResults = document.getElementById("doctorSearchResults");
+const clearDoctorSearch = document.getElementById("clearDoctorSearch");
 
+doctorSearch.addEventListener("input", function () {
+    const query = this.value.trim().toLowerCase();
+
+    doctorSearchResults.innerHTML = "";
+
+    if (!query) return;
+
+    const matches = [];
+
+    departmentData.forEach(department => {
+        department.doctors.forEach(doctor => {
+            if (
+                doctor.name.toLowerCase().includes(query) ||
+                department.name.toLowerCase().includes(query)
+            ) {
+                matches.push({
+                    doctor,
+                    department
+                });
+            }
+        });
+    });
+
+    if (matches.length === 0) {
+        doctorSearchResults.innerHTML =
+            `<div class="doctor-search-empty">No doctors found.</div>`;
+        return;
+    }
+
+    matches.forEach(({ doctor, department }) => {
+        const result = document.createElement("div");
+        result.className = "doctor-search-result";
+
+        result.innerHTML = `
+            <strong>${doctor.name}</strong>
+            <small>${department.name}</small>
+        `;
+
+        result.addEventListener("click", () => {
+            doctorSearch.value = doctor.name;
+            doctorSearchResults.innerHTML = "";
+
+            const departmentCard = document.querySelector(
+                `[data-department="${department.name}"]`
+            );
+
+            if (departmentCard) {
+                departmentCard.click();
+            }
+        });
+
+        doctorSearchResults.appendChild(result);
+    });
+});
+
+clearDoctorSearch.addEventListener("click", () => {
+    doctorSearch.value = "";
+    doctorSearchResults.innerHTML = "";
+    doctorSearch.focus();
+});
   const $ = id => document.getElementById(id);
   const modal = $('login');
   const departmentModal = $('departmentModal');
