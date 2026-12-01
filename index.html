@@ -172,7 +172,21 @@
             </p>
 
         </div>
+<!-- DOCTOR SEARCH -->
+<div class="doctor-search-container">
+    <label for="doctorSearch">Find a Doctor</label>
+    <div class="doctor-search-box">
+        <input
+            type="text"
+            id="doctorSearch"
+            placeholder="Search doctor name or department..."
+            autocomplete="off"
+        >
+        <button type="button" id="clearDoctorSearch">×</button>
+    </div>
 
+    <div id="doctorSearchResults" class="doctor-search-results"></div>
+</div>
 
         <div class="department-grid" id="departmentGrid">
 <article class="department-card" role="button" tabindex="0" data-department="Cardiology" aria-label="View Cardiology details"><div class="department-icon"><img src="departments/cardiology.jpg" alt="Cardiology medical department" loading="lazy"></div><h3>Cardiology</h3><p>Heart and cardiovascular care.</p><span class="view-dept">View doctors →</span></article>
