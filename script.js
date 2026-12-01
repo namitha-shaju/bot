@@ -1055,3 +1055,112 @@
         "image": "doctors/doctor-83.svg"
       },
       {
+        "name": "Dr. Pooja Patel",
+        "qualification": "MBBS, DNB",
+        "speciality": "Associate Vascular Surgery Specialist",
+        "experience": 12,
+        "bio": "Provides patient-focused vascular surgery care with an emphasis on clear communication, careful assessment and coordinated treatment.",
+        "image": "doctors/doctor-84.svg"
+      }
+    ]
+  }
+];
+
+  const $ = id => document.getElementById(id);
+  const modal = $('login');
+  const departmentModal = $('departmentModal');
+  let mode = 'login';
+  let activeDepartment = null;
+  const grid = $('departmentGrid');
+  const toggle = $('departmentToggle');
+  const cards = [...document.querySelectorAll('.department-card')];
+
+  function setExpanded(expanded) {
+    cards.forEach((card, index) => { card.hidden = !expanded && index >= 8; });
+    toggle.textContent = expanded ? 'Show Less ↑' : 'More Departments ↓';
+    toggle.setAttribute('aria-expanded', String(expanded));
+  }
+  toggle.addEventListener('click', () => {
+    const expanded = toggle.getAttribute('aria-expanded') !== 'true';
+    setExpanded(expanded);
+  });
+
+  function showDepartment(name) {
+    const data = departmentData.find(item => item.name === name);
+    if (!data) return;
+    activeDepartment = name;
+    $('departmentTitle').textContent = data.name;
+    const hero = $('departmentHeroImage');
+    hero.src = data.image; hero.alt = data.name + ' department';
+    $('departmentDescription').textContent = data.description;
+    $('departmentServices').innerHTML = data.services.map(item => `<span>${item}</span>`).join('');
+    $('doctorGrid').innerHTML = data.doctors.map(doctor => `
+      <article class="doctor-card">
+        <img src="${doctor.image}" alt="Illustrated fictional profile portrait of ${doctor.name}" loading="lazy">
+        <div class="doctor-info">
+          <h4>${doctor.name}</h4><p>${doctor.qualification}</p>
+          <p class="doctor-speciality">${doctor.speciality}</p>
+          <p><strong>${doctor.experience} years</strong> of experience</p>
+          <p class="doctor-bio">${doctor.bio}</p>
+          <button type="button" class="doctor-book">Book Appointment</button>
+        </div>
+      </article>`).join('');
+    departmentModal.classList.add('open');
+    departmentModal.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    $('closeDepartment').focus();
+  }
+  function closeDepartment() {
+    departmentModal.classList.remove('open');
+    departmentModal.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+    activeDepartment = null;
+  }
+  cards.forEach(card => {
+    const open = () => showDepartment(card.dataset.department);
+    card.addEventListener('click', open);
+    card.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); } });
+  });
+  $('closeDepartment').addEventListener('click', closeDepartment);
+  departmentModal.addEventListener('click', event => { if (event.target === departmentModal) closeDepartment(); });
+  $('doctorGrid').addEventListener('click', event => { if (event.target.closest('.doctor-book')) { closeDepartment(); openLogin(); } });
+  $('departmentBookAll').addEventListener('click', () => { closeDepartment(); openLogin(); });
+
+  function switchMode(next) {
+    mode = next;
+    $('loginTab').classList.toggle('active', mode === 'login');
+    $('signupTab').classList.toggle('active', mode === 'signup');
+    $('nameField').classList.toggle('hidden', mode !== 'signup');
+    $('patientName').required = mode === 'signup';
+    $('patientName').autocomplete = mode === 'signup' ? 'name' : 'off';
+    $('accountPassword').autocomplete = mode === 'signup' ? 'new-password' : 'current-password';
+    $('accountSubmit').textContent = mode === 'signup' ? 'Sign Up' : 'Login';
+    $('accountFeedback').textContent = '';
+  }
+  function openLogin(signup = false) {
+    switchMode(signup ? 'signup' : 'login');
+    modal.classList.add('modal-open');
+    modal.setAttribute('aria-hidden','false');
+    document.body.classList.add('modal-visible');
+    setTimeout(() => $('accountEmail').focus(), 100);
+  }
+  function closeLogin() { modal.classList.remove('modal-open'); modal.setAttribute('aria-hidden','true'); document.body.classList.remove('modal-visible'); }
+  $('loginTab').addEventListener('click', () => switchMode('login'));
+  $('signupTab').addEventListener('click', () => switchMode('signup'));
+  document.querySelectorAll('a[href="#login"], a[href="#signup"]').forEach(link => {
+    link.addEventListener('click', event => { event.preventDefault(); openLogin(link.id === 'footerSignup' || link.getAttribute('href') === '#signup'); });
+  });
+  $('closeLogin').addEventListener('click', closeLogin);
+  modal.addEventListener('click', event => { if (event.target === modal) closeLogin(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') { closeLogin(); closeDepartment(); } });
+  $('accountForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const name = $('patientName').value.trim();
+    if (mode === 'signup' && !name) return;
+    $('accountFeedback').textContent = mode === 'signup'
+      ? 'Sign-up form submitted. Connect an authentication service to create your account.'
+      : 'Login form submitted. Connect an authentication service to verify your account.';
+  });
+  setExpanded(false);
+  window.queuelessDepartments = departmentData;
+})();
