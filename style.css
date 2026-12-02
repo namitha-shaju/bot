@@ -758,13 +758,5 @@ body.modal-visible{overflow:hidden}
 .doctor-search-container {
     padding: 0 10px;
 }
-#departments h2 {
-    font-size: 36px;
-    font-weight: 800;
-    color: #54283c;
-    text-align: center;
-    letter-spacing: -1px;
-    margin-bottom: 12px;
-    position: relative;
-}
+
 
