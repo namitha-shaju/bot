@@ -768,18 +768,3 @@ body.modal-visible{overflow:hidden}
     position: relative;
 }
 
-#departments h2::after {
-    content: "";
-    display: block;
-    width: 65px;
-    height: 4px;
-    background: #8c3e5d;
-    border-radius: 10px;
-    margin: 14px auto 0;
-}
-
-@media (max-width: 600px) {
-    #departments h2 {
-        font-size: 29px;
-    }
-}
